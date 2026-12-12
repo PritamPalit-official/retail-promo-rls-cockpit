@@ -1,0 +1,105 @@
+// ============================================================================
+// Enterprise Retail Margin, Promo Cannibalization & Dynamic RLS Measures (DAX)
+// Model Grain: FactSales[SalesKey] | Single-Direction 1:* Star Schema
+// ============================================================================
+
+// 1. Core Financial Metrics (INR)
+Gross Revenue =
+SUMX(
+    FactSales,
+    FactSales[UnitsSold] * FactSales[UnitPrice]
+)
+
+Total Discount =
+SUM(FactSales[DiscountAmt])
+
+Net Revenue =
+[Gross Revenue] - [Total Discount]
+
+Total COGS =
+SUMX(
+    FactSales,
+    FactSales[UnitsSold] * FactSales[UnitCost]
+)
+
+Gross Margin =
+SUMX(
+    FactSales,
+    FactSales[UnitsSold] * (FactSales[UnitPrice] - FactSales[UnitCost]) - FactSales[DiscountAmt]
+)
+
+Margin % =
+DIVIDE([Gross Margin], [Net Revenue], 0)
+
+
+// 2. Promo Velocity & Cannibalization Logic
+Total Units Sold =
+SUM(FactSales[UnitsSold])
+
+Active Calendar Days =
+DISTINCTCOUNT(DimDate[DateKey])
+
+Daily Unit Velocity =
+DIVIDE([Total Units Sold], [Active Calendar Days], 0)
+
+Baseline Daily Units =
+CALCULATE(
+    DIVIDE([Total Units Sold], DISTINCTCOUNT(DimDate[DateKey])),
+    DimPromotion[PromoType] = "No Promo"
+)
+
+Promo Unit Lift % =
+IF(
+    SELECTEDVALUE(DimPromotion[PromoType]) = "No Promo",
+    0,
+    DIVIDE([Daily Unit Velocity] - [Baseline Daily Units], [Baseline Daily Units], 0)
+)
+
+Daily Gross Margin =
+DIVIDE([Gross Margin], [Active Calendar Days], 0)
+
+Baseline Daily Margin =
+CALCULATE(
+    DIVIDE([Gross Margin], DISTINCTCOUNT(DimDate[DateKey])),
+    DimPromotion[PromoType] = "No Promo"
+)
+
+Promo Margin vs Baseline =
+VAR PromoMargin = [Gross Margin]
+VAR ActiveDays = [Active Calendar Days]
+VAR ExpectedBaselineMargin = [Baseline Daily Margin] * ActiveDays
+RETURN
+IF(
+    SELECTEDVALUE(DimPromotion[PromoType]) = "No Promo",
+    0,
+    PromoMargin - ExpectedBaselineMargin
+)
+
+Promo ROI Verdict =
+VAR PromoMargin = [Gross Margin]
+VAR BaselineDailyMargin =
+    CALCULATE(
+        DIVIDE([Gross Margin], DISTINCTCOUNT(DimDate[DateKey])),
+        DimPromotion[PromoType] = "No Promo"
+    )
+VAR ActiveDays = DISTINCTCOUNT(DimDate[DateKey])
+VAR ExpectedBaselineMargin = BaselineDailyMargin * ActiveDays
+RETURN
+IF(
+    SELECTEDVALUE(DimPromotion[PromoType]) = "No Promo",
+    "Baseline",
+    IF(PromoMargin < ExpectedBaselineMargin, "Margin-Destructive Promo", "Accretive Promo")
+)
+
+
+// 3. Dynamic Field Parameter Table (One-Slicer Metric Switching)
+KPI Selector Parameter = {
+    ("Net Revenue (INR)", NAMEOF([Net Revenue]), 0),
+    ("Gross Margin (INR)", NAMEOF([Gross Margin]), 1),
+    ("Margin %", NAMEOF([Margin %]), 2)
+}
+
+
+// 4. Dynamic Row-Level Security (Manage Roles -> RegionalManager Role)
+// Apply on table [DimSecurityMap], which filters [DimStore] via [AssignedRegion] -> [Region]
+[ManagerEmail] = USERPRINCIPALNAME()

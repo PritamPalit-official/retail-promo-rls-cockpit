@@ -1,0 +1,200 @@
+{
+  "total_fact_rows": 220000,
+  "dimension_counts": {
+    "DimDate": 365,
+    "DimProduct": 60,
+    "DimStore": 48,
+    "DimPromotion": 5,
+    "DimSecurityMap": 4
+  },
+  "overall_hq": {
+    "transactions": 220000.0,
+    "total_units": 408150.0,
+    "active_days": 365.0,
+    "gross_revenue": 1376671949.13,
+    "total_discount": 155419067.79,
+    "net_revenue": 1221252881.34,
+    "gross_margin": 317429394.84,
+    "margin_pct": 25.99
+  },
+  "promo_roi_summary": [
+    {
+      "PromotionKey": 1,
+      "PromoType": "No Promo",
+      "discount_pct": 0.0,
+      "transactions": 107503,
+      "active_days": 215,
+      "total_units": 187303.0,
+      "net_revenue": 624746703.67,
+      "total_discount": 0.0,
+      "gross_margin": 216339989.29,
+      "margin_pct": 34.63,
+      "daily_units": 871.18,
+      "daily_margin": 1006232.51,
+      "promo_unit_lift_pct": 0.0,
+      "expected_baseline_margin": 216339989.65,
+      "margin_vs_baseline": -0.36,
+      "promo_roi_verdict": "Baseline"
+    },
+    {
+      "PromotionKey": 2,
+      "PromoType": "Bank Cashback 8%",
+      "discount_pct": 8.0,
+      "transactions": 31561,
+      "active_days": 45,
+      "total_units": 61850.0,
+      "net_revenue": 171509705.83,
+      "total_discount": 14913872.13,
+      "gross_margin": 55403236.35,
+      "margin_pct": 32.3,
+      "daily_units": 1374.44,
+      "daily_margin": 1231183.03,
+      "promo_unit_lift_pct": 57.77,
+      "expected_baseline_margin": 45280462.95,
+      "margin_vs_baseline": 10122773.4,
+      "promo_roi_verdict": "Accretive Promo"
+    },
+    {
+      "PromotionKey": 3,
+      "PromoType": "Festival Bundle 12%",
+      "discount_pct": 12.0,
+      "transactions": 32112,
+      "active_days": 40,
+      "total_units": 63093.0,
+      "net_revenue": 168101433.19,
+      "total_discount": 22922892.96,
+      "gross_margin": 49074621.04,
+      "margin_pct": 29.19,
+      "daily_units": 1577.33,
+      "daily_margin": 1226865.53,
+      "promo_unit_lift_pct": 81.06,
+      "expected_baseline_margin": 40249300.4,
+      "margin_vs_baseline": 8825320.64,
+      "promo_roi_verdict": "Accretive Promo"
+    },
+    {
+      "PromotionKey": 4,
+      "PromoType": "Flash Clearance 28%",
+      "discount_pct": 28.000000000000004,
+      "transactions": 25438,
+      "active_days": 35,
+      "total_units": 49842.0,
+      "net_revenue": 138700342.47,
+      "total_discount": 53939018.39,
+      "gross_margin": 4851988.07,
+      "margin_pct": 3.5,
+      "daily_units": 1424.06,
+      "daily_margin": 138628.23,
+      "promo_unit_lift_pct": 63.46,
+      "expected_baseline_margin": 35218137.85,
+      "margin_vs_baseline": -30366149.78,
+      "promo_roi_verdict": "Margin-Destructive Promo"
+    },
+    {
+      "PromotionKey": 5,
+      "PromoType": "End-of-Season Mega 35%",
+      "discount_pct": 35.0,
+      "transactions": 23386,
+      "active_days": 30,
+      "total_units": 46062.0,
+      "net_revenue": 118194696.18,
+      "total_discount": 63643284.31,
+      "gross_margin": -8240439.91,
+      "margin_pct": -6.97,
+      "daily_units": 1535.4,
+      "daily_margin": -274681.33,
+      "promo_unit_lift_pct": 76.24,
+      "expected_baseline_margin": 30186975.3,
+      "margin_vs_baseline": -38427415.21,
+      "promo_roi_verdict": "Margin-Destructive Promo"
+    }
+  ],
+  "region_summary": [
+    {
+      "Region": "West",
+      "ManagerEmail": "rohan.desai@retailcorp.in",
+      "transactions": 54855,
+      "total_units": 101509.0,
+      "net_revenue": 305034204.3,
+      "gross_margin": 79521512.24,
+      "margin_pct": 26.07
+    },
+    {
+      "Region": "North",
+      "ManagerEmail": "ananya.sharma@retailcorp.in",
+      "transactions": 55242,
+      "total_units": 102398.0,
+      "net_revenue": 305134261.41,
+      "gross_margin": 79516415.67,
+      "margin_pct": 26.06
+    },
+    {
+      "Region": "East",
+      "ManagerEmail": "priya.banerjee@retailcorp.in",
+      "transactions": 54806,
+      "total_units": 101975.0,
+      "net_revenue": 306924534.41,
+      "gross_margin": 79423466.23,
+      "margin_pct": 25.88
+    },
+    {
+      "Region": "South",
+      "ManagerEmail": "karthik.rajan@retailcorp.in",
+      "transactions": 55097,
+      "total_units": 102268.0,
+      "net_revenue": 304159881.22,
+      "gross_margin": 78968000.7,
+      "margin_pct": 25.96
+    }
+  ],
+  "category_summary": [
+    {
+      "Category": "Home & Kitchen",
+      "transactions": 58854,
+      "total_units": 109332.0,
+      "net_revenue": 306889553.73,
+      "gross_margin": 113168970.58,
+      "margin_pct": 36.88
+    },
+    {
+      "Category": "Electronics",
+      "transactions": 50071,
+      "total_units": 92968.0,
+      "net_revenue": 644620492.83,
+      "gross_margin": 103868897.99,
+      "margin_pct": 16.11
+    },
+    {
+      "Category": "Apparel",
+      "transactions": 60814,
+      "total_units": 112117.0,
+      "net_revenue": 219241361.21,
+      "gross_margin": 89608000.0,
+      "margin_pct": 40.87
+    },
+    {
+      "Category": "FMCG",
+      "transactions": 50261,
+      "total_units": 93733.0,
+      "net_revenue": 50501473.57,
+      "gross_margin": 10783526.27,
+      "margin_pct": 21.35
+    }
+  ],
+  "rls_verification_south": {
+    "manager_email": "karthik.rajan@retailcorp.in",
+    "regions_visible": [
+      "South"
+    ],
+    "overall": {
+      "transactions": 55097.0,
+      "total_units": 102268.0,
+      "active_days": 365.0,
+      "gross_revenue": 343127939.71,
+      "total_discount": 38968058.49,
+      "net_revenue": 304159881.22,
+      "gross_margin": 78968000.7,
+      "margin_pct": 25.96
+    }
+  }
+}
