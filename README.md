@@ -5,6 +5,8 @@
 ![DAX](https://img.shields.io/badge/DAX-Calculation%20Groups%20%26%20RLS-blue)
 ![Python](https://img.shields.io/badge/Validation-DuckDB%20%2B%20Streamlit-FF4B4B)
 
+**Live Streamlit App:** [https://pritampalit-official-retail-promo-rls-cockpit-app-jda5xs.streamlit.app/](https://pritampalit-official-retail-promo-rls-cockpit-app-jda5xs.streamlit.app/)
+
 An enterprise **Microsoft PL-300 Power BI architecture** analyzing **`220,000` POS transactions** (`408,150` units sold across `365` calendar days, `48` stores, `60` SKUs, and `4` regional territories). The solution models a strict **single-direction `1:*` Star Schema**, implements **Power Query (M)** ETL standardization, switches KPIs dynamically via **Field Parameters** and a **Tabular Editor 2 Calculation Group**, detects **Margin-Destructive Promotions**, and enforces **`USERPRINCIPALNAME()` Row-Level Security**.
 
 ---
